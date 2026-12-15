@@ -1,6 +1,6 @@
 # Bootcamp project
 
-Start here: [BOOTCAMP.md](BOOTCAMP.md) explains the eight days, where to work and what is graded.
+Start here: [BOOTCAMP.md](BOOTCAMP.md) explains the ten days, where to work and what is graded.
 
 Replace this README with your own as you build: how to run your project, the decisions you made and what is still missing.
 

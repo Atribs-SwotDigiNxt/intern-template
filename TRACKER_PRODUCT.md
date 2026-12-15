@@ -1,6 +1,6 @@
 # Team Asset & Request Tracker: product contract v1
 
-The one product that Days 3-8 build. Day 3 consumes it through a stub you write yourself; Day 4 implements it. Later days add persistence (5), authentication and roles (6), containers and CI (7). This file states behaviour only. It does not fix folders, frameworks or patterns.
+The one product that Days 3-10 build. Days 3 and 4 consume it through a stub you write yourself; Day 5 implements it. Later days add persistence (7), authentication and roles (8), containers and CI (9). This file states behaviour only. It does not fix folders, frameworks or patterns.
 
 Status: v1, a proposal. The design spec names only "records, owners, categories, a status workflow, and later auth and RBAC"; the fields and rules below are filled in here.
 
@@ -13,7 +13,7 @@ A record is one asset or request the team tracks (a laptop to hand out, a licenc
 | `id` | integer | Assigned by the server, starts at 1, never reused. Read-only. |
 | `title` | string | Required. 3 to 120 characters after trimming whitespace. |
 | `description` | string | Optional, defaults to empty. At most 2000 characters. |
-| `owner` | string | Required. 1 to 80 characters after trimming. The person responsible; a free-text name until Day 6 makes it a user. |
+| `owner` | string | Required. 1 to 80 characters after trimming. The person responsible; a free-text name until Day 8 makes it a user. |
 | `category` | string | Required. One of `hardware`, `software`, `access`, `other`. |
 | `status` | string | One of `new`, `in_review`, `approved`, `fulfilled`, `rejected`. A new record is always `new`. |
 | `created_at` | string | UTC timestamp in RFC 3339 form with a `Z` suffix. Set once by the server. Read-only. |
@@ -85,11 +85,11 @@ Every error response, from every endpoint, has one shape and the content type `a
 | Illegal status transition | 409 | `illegal_transition` |
 | Unexpected server failure | 500 | `internal_error` |
 
-## Additions for Days 5-7
+## Additions for Days 7-9
 
 The behaviour above stays. These sections add to it; each says which day introduces it. Like everything here they are proposals until the Phase 6 validation.
 
-### Day 5: persistence
+### Day 7: persistence
 
 - Records survive a restart of the server and of the database container.
 - `id` keeps increasing and is never reused, also after a failed create.
@@ -98,7 +98,7 @@ The behaviour above stays. These sections add to it; each says which day introdu
 - `DATABASE_URL` is the only way the server learns where the database is. The schema is created by migrations that run on an empty database.
 - `GET /health` still answers 200 and `{"status": "ok"}` without needing the database.
 
-### Day 6: users, roles and access
+### Day 8: users, roles and access
 
 Users:
 
@@ -146,10 +146,10 @@ Cross-origin access: browsers may call the API only from the origins listed, com
 
 Free text such as `title` and `description` is stored and returned exactly as sent (after trimming). It is data: it is never run as SQL and never interpreted as markup by the server.
 
-### Day 7: containers and CI
+### Day 9: containers and CI
 
-The same behaviour, running from containers. From Day 7 `GET /health` replaces the Day 5 liveness rule and additionally reports the database: `{"status": "ok", "database": "ok"}`, and answers 503 `{"status": "unavailable", "database": "down"}` when the database cannot be reached. Compose waits for the database to be healthy before the API starts. Data lives in a named volume and survives `down` and `up`.
+The same behaviour, running from containers. From Day 9 `GET /health` replaces the Day 7 liveness rule and additionally reports the database: `{"status": "ok", "database": "ok"}`, and answers 503 `{"status": "unavailable", "database": "down"}` when the database cannot be reached. Compose waits for the database to be healthy before the API starts. Data lives in a named volume and survives `down` and `up`.
 
-### Day 8
+### Day 10
 
 A change request on top of this product, specified in the portal and not in this repository.

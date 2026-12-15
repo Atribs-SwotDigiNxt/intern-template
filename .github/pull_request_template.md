@@ -1,7 +1,7 @@
 ## What changed
 
 ## Assignment / day
-<!-- In your bootcamp organisation repository write: Day 8. In your own repositories you can leave this empty. -->
+<!-- In your bootcamp organisation repository write: Day 10. In your own repositories you can leave this empty. -->
 
 ## How I tested it
 
